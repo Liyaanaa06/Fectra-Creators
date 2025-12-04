@@ -1,0 +1,34 @@
+name: Fectra-Creators
+version: '1.0-SNAPSHOT'
+main: net.fectra.fectraCreators.FectraCreators
+api-version: '1.21'
+depend: [LuckPerms]
+
+commands:
+  creator:
+    description: Main creator code command
+    aliases: [creatorcode, cc]
+    permission: fectracreators.user
+  cradmin:
+    description: Admin commands for creator codes
+    permission: fectracreators.admin
+  crprice:
+    description: Set rank prices for creator rewards
+    permission: fectracreators.admin
+  crgui:
+    description: Open admin creator management GUI
+    permission: fectracreators.admin
+
+permissions:
+  fectracreators.user:
+    description: Basic creator code usage
+    default: true
+  fectracreators.admin:
+    description: Administrator commands
+    default: op
+  fectracreators.create:
+    description: Create creator codes
+    default: op
+  fectracreators.manage:
+    description: Manage creator codes
+    default: op

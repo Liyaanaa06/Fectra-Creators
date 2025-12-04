@@ -1,0 +1,207 @@
+# ========================================
+#    Fectra-Creators Konfiguration
+# ========================================
+
+# Datenbank-Einstellungen
+database:
+  type: H2  # H2 oder MySQL
+  # Für MySQL:
+  # host: localhost
+  # port: 3306
+  # database: fectra_creators
+  # username: root
+  # password: ""
+
+# ========================================
+#    Creator-Code Einstellungen
+# ========================================
+
+creator-codes:
+  # Minimale Länge für Creator-Codes
+  min-length: 3
+  # Maximale Länge für Creator-Codes
+  max-length: 16
+  # Erlaubte Zeichen (Regex Pattern)
+  allowed-characters: "^[a-zA-Z0-9_-]+$"
+
+# ========================================
+#    Einnahmen-Einstellungen
+# ========================================
+
+earnings:
+  # Betrag pro Stunde in Cent, wenn Creator live ist und Supporter online
+  cents-per-hour: 0.5
+  # Intervall für die Überprüfung (in Sekunden)
+  check-interval: 60
+  # Mindest-Online-Zeit in Minuten für Gutschrift
+  min-online-time: 5
+
+# ========================================
+#    Streaming API Einstellungen
+# ========================================
+
+streaming:
+  # Twitch API Konfiguration
+  twitch:
+    enabled: true
+    client-id: "YOUR_TWITCH_CLIENT_ID"
+    client-secret: "YOUR_TWITCH_CLIENT_SECRET"
+
+  # YouTube API Konfiguration
+  youtube:
+    enabled: true
+    api-key: "YOUR_YOUTUBE_API_KEY"
+
+  # Wie oft soll geprüft werden, ob Creator live ist (in Sekunden)
+  live-check-interval: 120
+
+# ========================================
+#    Code-Erneuerung Einstellungen
+# ========================================
+
+renewal:
+  # Anzahl der Tage bis zur Erneuerung
+  days-until-renewal: 3
+  # Warnung X Stunden vor Ablauf
+  warning-hours-before: 24
+  # Belohnung für erfolgreiche Erneuerung
+  reward:
+    enabled: true
+    # Item-ID (Material Name)
+    item: DIAMOND
+    # Anzahl der Items
+    amount: 1
+    # Nachricht bei Erneuerung
+    message: "&a✓ Du hast deinen Creator-Code erneuert und &e1 Diamant &aerhalten!"
+
+# ========================================
+#    Rang-Kauf Provision (LuckPerms)
+# ========================================
+
+rank-rewards:
+  enabled: true
+  # Standard-Prozentsatz wenn nichts anderes konfiguriert
+  default-percentage: 5.0
+
+  # Preise für bestimmte Ränge/Gruppen (Name -> Preis in Cent)
+  # Kann auch per Befehl /crprice <rang> <preis> gesetzt werden
+  prices:
+    vip: 500        # 5.00€
+    vip_plus: 1000   # 10.00€
+    mvp: 2000       # 20.00€
+    mvp_plus: 3500  # 35.00€
+    legend: 5000    # 50.00€
+    titan: 7500     # 75.00€
+    supreme: 10000  # 100.00€
+
+  # Prozentsätze pro Rang (optional, sonst wird default-percentage verwendet)
+  percentages:
+    vip: 5.0
+    vip_plus: 5.0
+    mvp: 7.5
+    mvp_plus: 7.5
+    legend: 10.0
+    titan: 10.0
+    supreme: 12.5
+
+# ========================================
+#    GUI Einstellungen
+# ========================================
+
+gui:
+  # Admin GUI Titel
+  admin-title: "&6&lCreator-Code Verwaltung"
+  # Spieler GUI Titel
+  player-title: "&a&lCreator-Code Menü"
+  # Items pro Seite
+  items-per-page: 45
+
+  # Farben für GUI Items
+  colors:
+    active: LIME_STAINED_GLASS_PANE
+    inactive: RED_STAINED_GLASS_PANE
+    info: LIGHT_BLUE_STAINED_GLASS_PANE
+    navigation: GRAY_STAINED_GLASS_PANE
+
+# ========================================
+#    Nachrichten
+# ========================================
+
+messages:
+  prefix: "&8[&6Fectra&eCreators&8] &r"
+
+  # Allgemeine Nachrichten
+  no-permission: "&cDu hast keine Berechtigung für diesen Befehl!"
+  player-only: "&cDieser Befehl kann nur von Spielern ausgeführt werden!"
+  reload-success: "&aKonfiguration erfolgreich neu geladen!"
+
+  # Creator-Code Nachrichten
+  code-created: "&aDer Creator-Code &e{code} &awurde erfolgreich erstellt!"
+  code-deleted: "&cDer Creator-Code &e{code} &cwurde gelöscht!"
+  code-exists: "&cDieser Creator-Code existiert bereits!"
+  code-not-found: "&cDieser Creator-Code existiert nicht!"
+  code-invalid: "&cUngültiger Code! Nur Buchstaben, Zahlen, _ und - erlaubt."
+  code-too-short: "&cDer Code muss mindestens {min} Zeichen lang sein!"
+  code-too-long: "&cDer Code darf maximal {max} Zeichen lang sein!"
+
+  # Supporter Nachrichten
+  code-activated: "&aDu unterstützt jetzt den Creator &e{creator} &amit dem Code &e{code}&a!"
+  code-deactivated: "&cDu unterstützt keinen Creator mehr."
+  code-renewed: "&aDein Creator-Code wurde erneuert! Nächste Erneuerung in {days} Tagen."
+  code-expired: "&c⚠ Dein Creator-Code ist abgelaufen! Erneuere ihn mit &e/creator renew"
+  code-expiring-soon: "&e⚠ Dein Creator-Code läuft in {hours} Stunden ab!"
+  already-supporting: "&cDu unterstützt bereits einen Creator! Beende erst die aktuelle Unterstützung."
+
+  # Creator Nachrichten
+  supporter-joined: "&a{player} unterstützt dich und ist jetzt online!"
+  earnings-notification: "&aDu hast &e{amount} Cent &averdient! ({supporter} ist online)"
+  rank-reward: "&aDu hast &e{amount} Cent &aProvision erhalten! ({player} hat {rank} gekauft)"
+
+  # Preis-Befehle
+  price-set: "&aDer Preis für &e{rank} &awurde auf &e{price} Cent &agesetzt!"
+  price-removed: "&cDer Preis für &e{rank} &cwurde entfernt."
+  price-list-header: "&6=== Rang-Preise ==="
+  price-list-entry: "&e{rank}&7: &a{price} Cent &7({percentage}% Provision)"
+  price-invalid: "&cBitte gib einen gültigen Preis an!"
+
+  # Streaming
+  creator-live: "&a{creator} ist jetzt LIVE auf {platform}!"
+  creator-offline: "&c{creator} ist nicht mehr live."
+
+# ========================================
+#    Befehle Hilfe
+# ========================================
+
+help:
+  user:
+    - "&6=== Creator-Code Befehle ==="
+    - "&e/creator use <code> &7- Einen Creator-Code aktivieren"
+    - "&e/creator stop &7- Unterstützung beenden"
+    - "&e/creator renew &7- Code erneuern"
+    - "&e/creator info &7- Zeige deinen aktuellen Code"
+    - "&e/creator list &7- Zeige alle Creator"
+
+  admin:
+    - "&6=== Admin Befehle ==="
+    - "&e/cradmin create <code> <spieler> &7- Code erstellen"
+    - "&e/cradmin delete <code> &7- Code löschen"
+    - "&e/cradmin assign <code> <spieler> &7- Code zuweisen"
+    - "&e/cradmin info <code> &7- Code-Info anzeigen"
+    - "&e/cradmin list &7- Alle Codes auflisten"
+    - "&e/cradmin stats <code> &7- Statistiken anzeigen"
+    - "&e/cradmin reload &7- Konfiguration neu laden"
+    - "&e/crprice set <rang> <preis> &7- Rang-Preis setzen"
+    - "&e/crprice remove <rang> &7- Rang-Preis entfernen"
+    - "&e/crprice list &7- Alle Preise anzeigen"
+    - "&e/crgui &7- Admin GUI öffnen"
+
+# ========================================
+#    Debug & Logging
+# ========================================
+
+debug:
+  enabled: false
+  log-earnings: true
+  log-live-checks: false
+  log-database-queries: false
+
